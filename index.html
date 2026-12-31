@@ -4,242 +4,340 @@
 <title>Campanadas</title>
 <meta name="theme-color" content="#10172b">
 <style>
-:root{--noche:#10172b;--panel:#1b2542;--linea:#36446e;--luz:#f6edd6;--suave:#aeb8d4;--uva:#a9cf55;--laton:#e6b34a;--alto:#ff7a5c}
+:root{--night:#10172b;--panel:#1b2542;--line:#36446e;--light:#f6edd6;--muted:#aeb8d4;--grape:#a9cf55;--brass:#e6b34a;--stop:#ff7a5c}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--noche);color:var(--luz);font:17px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:20px 16px 40px}
-#aviso{display:none;background:var(--laton);color:#231a04;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:600}
-.escena{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:36px;align-items:center}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--light);font:17px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px 16px 24px}
+.top{display:flex;justify-content:flex-end;margin-bottom:10px}
+#lang{padding:6px 12px;font-size:.92rem}
+#notice{display:none;background:var(--brass);color:#231a04;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+.scene{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:36px;align-items:center}
 svg{width:100%;max-height:62vh;display:block}
-#cuenta{font-size:clamp(3rem,10vw,6.6rem);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
-#fase{font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:700;margin:12px 0 4px;min-height:1.2em}
-#detalle{color:var(--suave);min-height:3em;margin:0}
-.no #fase{color:var(--alto)}.uva #fase,.uva #cuenta,.fin #fase{color:var(--uva)}
-#uvas{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:20px 0}
-#uvas i{aspect-ratio:1;border-radius:50%;background:var(--uva);color:#1c2a05;display:grid;place-items:center;font-style:normal;font-weight:700}
-#uvas i.ya{background:none;box-shadow:inset 0 0 0 2px var(--linea);color:var(--suave)}
-#uvas i.hoy{outline:4px solid var(--luz);outline-offset:2px}
-button,input,select{font:inherit;color:inherit}
-button{background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:10px 16px;cursor:pointer}
-button.p{background:var(--uva);color:#1c2a05;border:0;font-weight:700;font-size:1.15rem;padding:14px 22px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--laton);outline-offset:2px}
-.abajo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+#count{font-size:clamp(3rem,10vw,6.6rem);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#phase{font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:700;margin:12px 0 4px;min-height:1.2em}
+#detail{color:var(--muted);min-height:3em;margin:0}
+.wait #phase{color:var(--stop)}.eat #phase,.eat #count,.done #phase{color:var(--grape)}
+#grapes{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:20px 0}
+#grapes i{aspect-ratio:1;border-radius:50%;background:var(--grape);color:#1c2a05;display:grid;place-items:center;font-style:normal;font-weight:700}
+#grapes i.eaten{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--muted)}
+#grapes i.current{outline:4px solid var(--light);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer}
+button.primary{background:var(--grape);color:#1c2a05;border:0;font-weight:700;font-size:1.15rem;padding:14px 22px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
 section{background:var(--panel);border-radius:12px;padding:16px 18px}
 h2{font-size:1.1rem;margin:0 0 10px}
-label.o{display:flex;gap:10px;margin:8px 0;cursor:pointer}label.o input{accent-color:var(--uva);flex:none}
-small{color:var(--suave);display:block;font-size:.88rem}
-.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-input[type=time]{background:var(--noche);border:1px solid var(--linea);border-radius:8px;padding:8px 10px;color-scheme:dark}
-input[type=range]{width:100%;accent-color:var(--uva)}
+label.option{display:flex;gap:10px;margin:8px 0;cursor:pointer}label.option input{accent-color:var(--grape);flex:none}
+small{color:var(--muted);display:block;font-size:.88rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input[type=time]{background:var(--night);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color-scheme:dark}
+input[type=range]{width:100%;accent-color:var(--grape)}
+#syncStatus{margin:12px 0 0}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:4px 0}td:last-child{text-align:right;font-weight:600}
-@media(max-width:700px){.escena{grid-template-columns:1fr;gap:12px}svg{max-height:34vh}#uvas{grid-template-columns:repeat(6,1fr);max-width:320px}}
+footer{text-align:center;color:var(--muted);padding:8px 16px 32px;font-size:.95rem}
+footer a{color:var(--light);text-underline-offset:3px}
+@media(max-width:700px){.scene{grid-template-columns:1fr;gap:12px}svg{max-height:34vh}#grapes{grid-template-columns:repeat(6,1fr);max-width:320px}}
 </style></head><body><main>
-<div id="aviso" role="status"></div>
-<div class="escena">
+<div class="top"><button id="lang"></button></div>
+<div id="notice" role="status"></div>
+<div class="scene">
 <svg viewBox="0 0 300 420" aria-hidden="true">
  <path d="M150 12V120" stroke="#aeb8d4" stroke-width="4"/>
- <circle id="bola" cx="150" cy="30" r="17" fill="#e6b34a"/>
+ <circle id="ball" cx="150" cy="30" r="17" fill="#e6b34a"/>
  <path d="M95 120h110l16 34H79z" fill="#36446e"/>
  <path d="M66 154h168v266H66z" fill="#263256"/>
  <circle cx="150" cy="250" r="74" fill="#f6edd6" stroke="#e6b34a" stroke-width="7"/>
- <g id="marcas" stroke="#10172b" stroke-width="4"></g>
- <path id="mh" d="M150 250V208" stroke="#10172b" stroke-width="8" stroke-linecap="round"/>
- <path id="mm" d="M150 250V190" stroke="#10172b" stroke-width="5" stroke-linecap="round"/>
- <path id="ms" d="M150 262V186" stroke="#c23b22" stroke-width="2"/>
+ <g id="ticks" stroke="#10172b" stroke-width="4"></g>
+ <path id="hourHand" d="M150 250V208" stroke="#10172b" stroke-width="8" stroke-linecap="round"/>
+ <path id="minuteHand" d="M150 250V190" stroke="#10172b" stroke-width="5" stroke-linecap="round"/>
+ <path id="secondHand" d="M150 262V186" stroke="#c23b22" stroke-width="2"/>
  <path d="M122 420v-46a28 28 0 0 1 56 0v46z" fill="#10172b"/>
 </svg>
-<div id="panel">
- <div id="cuenta">--:--:--</div>
- <div id="fase" aria-live="assertive">Consultando la hora atómica</div>
- <p id="detalle"></p>
- <div id="uvas"></div>
- <div class="fila"><button id="sonido" class="p">Activar el sonido</button><button id="probar">Oír una campanada</button></div>
+<div id="display">
+ <div id="count">--:--:--</div>
+ <div id="phase" aria-live="assertive"></div>
+ <p id="detail"></p>
+ <div id="grapes"></div>
+ <div class="row"><button id="sound" class="primary"></button><button id="testBell" data-i18n="testBell"></button></div>
 </div></div>
-<div class="abajo">
-<section><h2>¿Cuándo caen las doce?</h2>
- <label class="o"><input type="radio" name="modo" value="fin" checked><span>Acabar a las 00:00:00<small>La duodécima campanada suena justo a medianoche.</small></span></label>
- <label class="o"><input type="radio" name="modo" value="sol"><span>Como en la Puerta del Sol<small>La primera campanada suena a medianoche y la última 33 segundos después.</small></span></label>
- <table id="horario"></table></section>
-<section><h2>Demo</h2>
- <small>La hora que elijas hace de medianoche. Al terminar, la app vuelve sola a la hora real.</small>
- <div class="fila"><input type="time" id="hdemo" value="21:00" aria-label="Hora de la demo"><button id="bdemo">Programar demo</button></div>
- <div class="fila"><button id="ya">Demo ahora mismo</button><button id="cancelar" hidden>Cancelar demo</button></div>
- <small id="edemo"></small></section>
-<section><h2>Ajuste fino</h2>
- <label for="ajuste">Adelantar el sonido: <b id="vaj">0 ms</b></label>
- <input type="range" id="ajuste" min="0" max="600" step="10" value="0">
- <small>Déjalo en 0 con altavoz normal. Con Bluetooth prueba 150 a 250 ms.</small>
- <p id="sync" style="margin:12px 0 0"></p></section>
+<div class="panels">
+<section><h2 data-i18n="modeTitle"></h2>
+ <label class="option"><input type="radio" name="mode" value="sol"><span><span data-i18n="modeSol"></span><small data-i18n="modeSolHint"></small></span></label>
+ <label class="option"><input type="radio" name="mode" value="end"><span><span data-i18n="modeEnd"></span><small data-i18n="modeEndHint"></small></span></label>
+ <table id="schedule"></table></section>
+<section><h2 data-i18n="demoTitle"></h2>
+ <small data-i18n="demoHint"></small>
+ <div class="row"><input type="time" id="demoTime" value="21:00" data-i18n-label="demoTimeLabel"><button id="demoSchedule" data-i18n="demoSchedule"></button></div>
+ <div class="row"><button id="demoNow" data-i18n="demoNow"></button><button id="demoCancel" data-i18n="demoCancel" hidden></button></div>
+ <small id="demoStatus"></small></section>
+<section><h2 data-i18n="tuneTitle"></h2>
+ <label for="advance"><span data-i18n="advance"></span> <b id="advanceValue">0 ms</b></label>
+ <input type="range" id="advance" min="0" max="600" step="10" value="0">
+ <small data-i18n="advanceHint"></small>
+ <p id="syncStatus"></p></section>
 </div></main>
+<footer><span data-i18n="madeWith"></span> ❤️ <span data-i18n="by"></span> <a href="https://github.com/jaimergp">jaimergp</a> · <a id="repo" href="https://github.com/jaimergp" data-i18n="repo"></a></footer>
 <script>
 const $=id=>document.getElementById(id);
-const PASO=3000, ULT=11*PASO, BOLA=28000, CUARTOS=20000, FIN=ULT+PASO;
-let desf=null, media=0, info={}, modo='fin', ajuste=0, demo=null; // demo: instante que hace de medianoche
-try{modo=localStorage.modo||'fin';ajuste=+(localStorage.ajuste||0)}catch(e){}
-const real=()=>performance.now()+desf;
-const doce=()=>demo??media;                       // medianoche real o de demo
-const t0de=m=>modo==='fin'?m-ULT:m;               // primera campanada
-const T0=()=>t0de(doce());
 
-// ---------- hora exacta ----------
-// 1) Reloj atómico del PTB (Alemania) por WebSocket, protocolo: https://uhr.ptb.de/wst/paper
-// 2) Reserva: servicio de hora de Akamai   3) Sin conexión: reloj del dispositivo, con aviso
-// Entre consultas avanza performance.now(), que no depende de la hora del dispositivo.
-const PTB='wss://uhr.ptb.de/time', AKAMAI='https://time.akamai.com/?iso&ms';
-const sistema=()=>Date.now()-performance.now();
-let ancla=null, ocupado=false, ultima=-1e9;
-function horaPTB(){
-  return new Promise((ok,mal)=>{
-    const ws=new WebSocket(PTB,'time'); let mejor=null, n=0;
-    const fin=()=>{clearTimeout(tope);ws.onclose=ws.onerror=null;ws.close();mejor?ok(mejor.d):mal()};
-    const tope=setTimeout(fin,5000), pedir=()=>ws.send(JSON.stringify({c:performance.now()}));
-    ws.onopen=pedir; ws.onerror=ws.onclose=fin;
-    ws.onmessage=e=>{
-      const b=performance.now(); let j; try{j=JSON.parse(e.data)}catch(x){return}
-      const s=Number(j.s), a=Number(j.c), v=b-a;
-      if(s>1.7e12&&v>=0&&(!mejor||v<mejor.v)) mejor={v,d:s-(a+b)/2};
-      if(++n<6) setTimeout(()=>{if(ws.readyState===1)pedir()},60); else fin();
+// ---------- translations ----------
+const TEXT={
+ es:{switchTo:'English',testBell:'Oír una campanada',soundOff:'Activar el sonido',soundOn:'Sonido activado',
+  modeTitle:'¿Cuándo caen las doce?',modeSol:'Como en la Puerta del Sol',modeSolHint:'La primera campanada suena a medianoche y la última 33 segundos después.',
+  modeEnd:'Acabar a las 00:00:00',modeEndHint:'La duodécima campanada suena justo a medianoche.',
+  rowBall:'Baja la bola',rowQuarters:'Cuartos',rowFirst:'Primera uva',rowLast:'Última uva',
+  demoTitle:'Demo',demoHint:'La hora que elijas hace de medianoche. Al terminar, la app vuelve sola a la hora real.',demoTimeLabel:'Hora de la demo',
+  demoSchedule:'Programar demo',demoNow:'Demo ahora mismo',demoCancel:'Cancelar demo',
+  demoClash:'Esa hora pisa las campanadas de verdad. Elige una anterior.',demoFinished:'Demo terminada. Vuelvo a la medianoche real.',
+  tuneTitle:'Ajuste fino',advance:'Adelantar el sonido:',advanceHint:'Déjalo en 0 con altavoz normal. Con Bluetooth prueba 150 a 250 ms.',
+  syncing:'Consultando la hora atómica',noServer:'No encuentro el programa. ¿Sigue abierto?',
+  sourcePTB:'Hora atómica del PTB, Alemania.',sourceAkamai:'Hora de Akamai (el reloj atómico no responde).',sourceNTP:n=>`Hora por internet de ${n}.`,
+  clockOff:(d,slow)=>`El reloj de tu dispositivo va ${d} ${slow?'atrasado':'adelantado'}, pero no se usa.`,
+  offline:'Modo sin conexión: uso el reloj de tu dispositivo hasta que responda un reloj atómico.',offlineShort:'Sin hora atómica: uso el reloj de tu dispositivo.',
+  demoNotice:h=>`Modo demo: las ${h} hacen de medianoche.`,
+  untilMidnight:'Para la medianoche',untilMidnightHint:'Ten las doce uvas a mano y la tele sin volumen.',demoPending:'Demo programada',demoPendingHint:h=>`Las ${h} hacen de medianoche.`,
+  grab:'Coge las uvas',grabHint:'Segundos hasta la primera campanada. Todavía no se come.',
+  ball:'Baja la bola',ballHint:'Suena el carrillón. No comas todavía.',quarters:'¡Son los cuartos! No comas',quartersHint:'Cuatro toques dobles.',
+  ready:'¡Preparados!',readyHint:'La siguiente ya es la primera campanada.',grape:n=>`¡Uva ${n}!`,lastGrape:'¡Última uva!',grapeHint:'Una cada tres segundos.',
+  end:'Fin',demoDone:'Demo superada',demoDoneHint:'A medianoche sonará igual.',year:y=>`¡${y}!`,happy:'¡Feliz Año Nuevo!',
+  madeWith:'Hecho con',by:'por',repo:'Repositorio en GitHub'},
+ en:{switchTo:'Español',testBell:'Hear one bell',soundOff:'Turn on sound',soundOn:'Sound is on',
+  modeTitle:'When do the twelve bells ring?',modeSol:'Like Puerta del Sol',modeSolHint:'The first bell rings at midnight and the last one 33 seconds later.',
+  modeEnd:'Finish at 00:00:00',modeEndHint:'The twelfth bell rings exactly at midnight.',
+  rowBall:'Ball drops',rowQuarters:'Quarter chimes',rowFirst:'First grape',rowLast:'Last grape',
+  demoTitle:'Demo',demoHint:'The time you pick stands in for midnight. When it ends, the app returns to the real time.',demoTimeLabel:'Demo time',
+  demoSchedule:'Schedule demo',demoNow:'Demo right now',demoCancel:'Cancel demo',
+  demoClash:'That overlaps the real bells. Pick an earlier time.',demoFinished:'Demo finished. Back to the real midnight.',
+  tuneTitle:'Fine tuning',advance:'Play sound earlier by:',advanceHint:'Leave it at 0 for regular speakers. For Bluetooth, try 150 to 250 ms.',
+  syncing:'Getting atomic time',noServer:'Cannot reach the program. Is it still running?',
+  sourcePTB:'Atomic time from PTB, Germany.',sourceAkamai:'Time from Akamai (the atomic clock is not responding).',sourceNTP:n=>`Internet time from ${n}.`,
+  clockOff:(d,slow)=>`Your device clock is ${d} ${slow?'slow':'fast'}, but it is not used.`,
+  offline:'Offline mode: using your device clock until an atomic clock responds.',offlineShort:'No atomic time: using your device clock.',
+  demoNotice:h=>`Demo mode: ${h} stands in for midnight.`,
+  untilMidnight:'Until midnight',untilMidnightHint:'Keep your twelve grapes handy and the TV muted.',demoPending:'Demo scheduled',demoPendingHint:h=>`${h} stands in for midnight.`,
+  grab:'Grab your grapes',grabHint:'Seconds until the first bell. No eating yet.',
+  ball:'The ball is dropping',ballHint:'The carillon is ringing. Do not eat yet.',quarters:'Quarter chimes! Do not eat',quartersHint:'Four double chimes.',
+  ready:'Get ready!',readyHint:'The next one is the first bell.',grape:n=>`Grape ${n}!`,lastGrape:'Last grape!',grapeHint:'One every three seconds.',
+  end:'Done',demoDone:'Demo complete',demoDoneHint:'It will sound the same at midnight.',year:y=>`${y}!`,happy:'Happy New Year!',
+  madeWith:'Made with',by:'by',repo:'GitHub repository'}};
+let lang='es', demoMessage='';
+const t=(key,...args)=>{const v=TEXT[lang][key];return typeof v==='function'?v(...args):v};
+const load=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch(e){return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,value)}catch(e){}};
+
+// ---------- timeline, in ms relative to the first bell ----------
+const BELL_GAP=3000, LAST_BELL=11*BELL_GAP, BALL=28000, QUARTERS=20000, END=LAST_BELL+BELL_GAP;
+let offset=null;          // true time minus performance.now(); null until the first sync
+let midnight=0, source={}, demo=null; // demo: the instant that stands in for midnight
+let mode=load('mode','sol'), advance=+load('advance',0);
+if(mode!=='end') mode='sol';
+const now=()=>performance.now()+offset;
+const target=()=>demo??midnight;
+const firstBell=()=>mode==='end'?target()-LAST_BELL:target();
+// never change the clock while the sequence is running
+const isRinging=()=>{const s=now()-firstBell();return s>-90000&&s<END+5000};
+
+// ---------- exact time ----------
+// 1) PTB atomic clock (Germany) over WebSocket, protocol: https://uhr.ptb.de/wst/paper
+// 2) Fallback: Akamai time service   3) Offline: device clock, with a notice
+// Between syncs performance.now() keeps time, so the device clock setting does not matter.
+const PTB_URL='wss://uhr.ptb.de/time', AKAMAI_URL='https://time.akamai.com/?iso&ms';
+const deviceOffset=()=>Date.now()-performance.now();
+let anchor=null, busy=false, lastSync=-1e9;
+function askPTB(){
+  return new Promise((resolve,reject)=>{
+    const ws=new WebSocket(PTB_URL,'time'); let best=null, replies=0;
+    const finish=()=>{clearTimeout(timer);ws.onclose=ws.onerror=null;ws.close();best?resolve(best.offset):reject()};
+    const timer=setTimeout(finish,5000), ask=()=>ws.send(JSON.stringify({c:performance.now()}));
+    ws.onopen=ask; ws.onerror=ws.onclose=finish;
+    ws.onmessage=event=>{
+      const received=performance.now(); let data; try{data=JSON.parse(event.data)}catch(e){return}
+      const server=Number(data.s), sent=Number(data.c), roundTrip=received-sent;
+      // keep the fastest reply: it has the smallest possible error
+      if(server>1.7e12&&roundTrip>=0&&(!best||roundTrip<best.roundTrip)) best={roundTrip,offset:server-(sent+received)/2};
+      if(++replies<6) setTimeout(()=>{if(ws.readyState===1)ask()},60); else finish();
     };
   });
 }
-async function horaAkamai(){
-  let mejor=null;
+async function askAkamai(){
+  let best=null;
   for(let i=0;i<4;i++){
-    const k=new AbortController(), x=setTimeout(()=>k.abort(),3000), a=performance.now();
-    try{const t=await (await fetch(AKAMAI,{cache:'no-store',signal:k.signal})).text(), b=performance.now(), s=Date.parse(t.trim());
-      if(s>1.7e12&&(!mejor||b-a<mejor.v)) mejor={v:b-a,d:s-(a+b)/2};
-    }catch(e){if(!mejor){clearTimeout(x);break}}
-    clearTimeout(x);
+    const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),3000), sent=performance.now();
+    try{
+      const text=await (await fetch(AKAMAI_URL,{cache:'no-store',signal:abort.signal})).text();
+      const received=performance.now(), server=Date.parse(text.trim()), roundTrip=received-sent;
+      if(server>1.7e12&&(!best||roundTrip<best.roundTrip)) best={roundTrip,offset:server-(sent+received)/2};
+    }catch(e){if(!best){clearTimeout(timer);break}}
+    clearTimeout(timer);
   }
-  if(!mejor) throw 0;
-  return mejor.d;
+  if(!best) throw new Error('no time service');
+  return best.offset;
 }
-function proxima(){ // 31 de diciembre a las 23:00 UTC: medianoche peninsular y alemana
-  return Date.UTC(new Date(real()-43200000).getUTCFullYear(),11,31,23);
+// December 31 at 23:00 UTC: midnight in mainland Spain and Germany
+const nextMidnight=()=>Date.UTC(new Date(now()-12*3600000).getUTCFullYear(),11,31,23);
+// true after the device slept or its clock was changed
+const clockJumped=()=>anchor!==null&&Math.abs(deviceOffset()-anchor)>500;
+async function sync(force=false){
+  const jumped=clockJumped();
+  if(offset!==null&&!jumped&&isRinging()) return;
+  if(busy||!force&&!jumped&&performance.now()-lastSync<(source.name?60000:15000)) return;
+  busy=true;
+  let result=null, name='';
+  try{result=await askPTB();name='PTB'}catch(e){try{result=await askAkamai();name='Akamai'}catch(e){}}
+  if(result!==null){offset=result;anchor=deviceOffset();source={name}}
+  else if(!source.name||clockJumped()){offset=anchor=deviceOffset();source={}} // otherwise keep the atomic time we had
+  source.drift=deviceOffset()-offset; midnight=nextMidnight(); lastSync=performance.now(); busy=false;
+  showSync();
 }
-const salto=()=>ancla!==null&&Math.abs(sistema()-ancla)>500; // suspensión o cambio de hora del dispositivo
-async function sincro(){
-  const s=salto();
-  if(desf!==null&&!s){const t=real()-T0(); if(t>-90000&&t<FIN+5000) return} // no tocar durante las campanadas
-  if(ocupado||!s&&performance.now()-ultima<(info.fuente?60000:15000)) return;
-  ocupado=true;
-  let d=null, f='';
-  try{d=await horaPTB();f='PTB'}catch(e){try{d=await horaAkamai();f='Akamai'}catch(e){}}
-  if(d!==null){desf=d;ancla=sistema();info={fuente:f}}
-  else if(!info.fuente||salto()){desf=sistema();ancla=desf;info={}} // si ya había hora atómica, se conserva
-  media=proxima(); ultima=performance.now(); ocupado=false;
-  const dif=sistema()-desf, m=Math.abs(dif);
-  $('sync').textContent=info.fuente?`${f==='Akamai'||info.fuente==='Akamai'?'Hora de Akamai (el reloj atómico no responde)':'Hora atómica del PTB, Alemania'}. El reloj de tu dispositivo va ${m<1000?m.toFixed(0)+' ms':(m/1000).toFixed(1).replace('.',',')+' s'} ${dif<0?'atrasado':'adelantado'}, pero no se usa.`
-    :'Modo sin conexión: uso el reloj de tu dispositivo hasta que responda un reloj atómico.';
+const sourceText=()=>t('source'+source.name);
+function showSync(){
+  if(offset===null) return;
+  const drift=source.drift, size=Math.abs(drift);
+  const amount=size<1000?size.toFixed(0)+' ms':(size/1000).toLocaleString(lang,{maximumFractionDigits:1})+' s';
+  $('syncStatus').textContent=source.name?sourceText()+' '+t('clockOff',amount,drift<0):t('offline');
 }
 
-// ---------- sonido ----------
-let ctx=null, bus=null, plan=null; window.registro=[];
-const VOCES={
-  campana:{f:196,p:[[.5,.5,5],[1,.9,4.2],[1.19,.55,3.2],[1.5,.4,2.6],[2,.7,2.4],[2.74,.3,1.4],[3,.22,1.1],[4.1,.14,.6]],g:.5},
-  alto:{f:523,p:[[.5,.25,1.8],[1,.8,1.6],[1.2,.4,1.2],[2,.5,.9],[3,.2,.5]],g:.3},
-  bajo:{f:415,p:[[.5,.3,2],[1,.8,1.8],[1.2,.4,1.3],[2,.5,1],[3,.2,.5]],g:.3},
-  repique:{f:880,p:[[1,.7,.7],[2,.4,.45],[2.9,.2,.25]],g:.16}};
-function golpe(v,t,afin=1){
-  const {f,p,g}=VOCES[v];
-  for(const [r,a,d] of p){const o=ctx.createOscillator(),e=ctx.createGain();
-    o.frequency.value=f*r*afin; e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(a*g,t+.004);
-    e.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(e).connect(bus); o.start(t); o.stop(t+d+.05);}
-}
-function nuevoBus(){
-  if(bus){bus.gain.setTargetAtTime(0,ctx.currentTime,.02)}
-  bus=ctx.createGain(); bus.connect(ctx.salida);
-}
-function eventos(){
-  const e=[], notas=[1,1.26,1.12,1.5,1.33,1.68];
-  for(let i=0;i<27;i++) e.push([-BOLA+i*290,'repique',notas[(i*5+(i>>2))%6]]);
-  for(let i=0;i<4;i++){e.push([-CUARTOS+i*4000,'alto']);e.push([-CUARTOS+i*4000+1200,'bajo'])}
-  for(let i=0;i<12;i++) e.push([i*PASO,'campana']);
-  return e;
-}
-const desfaseAudio=()=>ctx.currentTime*1000-performance.now();
-function programar(){
-  if(!ctx||ctx.state!=='running'||desf===null) return;
-  const t=T0(), cerca=real()>t-150000&&real()<t+ULT+500;
-  if(!cerca){if(plan&&real()<t-150000){nuevoBus();plan=null} return}
-  const m=desfaseAudio(), clave=t+'|'+ajuste;
-  if(plan&&plan.clave===clave&&Math.abs(plan.m-m)<60&&Math.abs(plan.d-desf)<20) return;
-  nuevoBus(); plan={clave,m,d:desf}; window.registro=[];
-  const lat=(ctx.outputLatency||ctx.baseLatency||0)*1000;
-  for(const [dt,v,a] of eventos()){
-    const en=(t+dt-desf+m-lat-ajuste)/1000;
-    if(en>ctx.currentTime+.005){golpe(v,en,a); registro.push([t+dt,v])}
+// ---------- sound ----------
+let ctx=null, bus=null, plan=null; window.scheduled=[];
+// partials: [frequency ratio, level, decay in seconds]
+const VOICES={
+  bell:{freq:196,gain:.5,partials:[[.5,.5,5],[1,.9,4.2],[1.19,.55,3.2],[1.5,.4,2.6],[2,.7,2.4],[2.74,.3,1.4],[3,.22,1.1],[4.1,.14,.6]]},
+  high:{freq:523,gain:.3,partials:[[.5,.25,1.8],[1,.8,1.6],[1.2,.4,1.2],[2,.5,.9],[3,.2,.5]]},
+  low:{freq:415,gain:.3,partials:[[.5,.3,2],[1,.8,1.8],[1.2,.4,1.3],[2,.5,1],[3,.2,.5]]},
+  carillon:{freq:880,gain:.16,partials:[[1,.7,.7],[2,.4,.45],[2.9,.2,.25]]}};
+function strike(voice,time,pitch=1){
+  const {freq,gain,partials}=VOICES[voice];
+  for(const [ratio,level,decay] of partials){
+    const osc=ctx.createOscillator(), env=ctx.createGain();
+    osc.frequency.value=freq*ratio*pitch;
+    env.gain.setValueAtTime(0,time); env.gain.linearRampToValueAtTime(level*gain,time+.004);
+    env.gain.exponentialRampToValueAtTime(.0001,time+decay);
+    osc.connect(env).connect(bus); osc.start(time); osc.stop(time+decay+.05);
   }
 }
-async function activar(){
-  try{navigator.audioSession.type='playback'}catch(e){} // iPhone: suena aunque esté en silencio
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
-    ctx.salida=ctx.createDynamicsCompressor(); ctx.salida.connect(ctx.destination); nuevoBus();}
-  await ctx.resume(); programar();
-  try{await navigator.wakeLock.request('screen')}catch(e){}
+function resetBus(){ // mutes everything already scheduled
+  if(bus) bus.gain.setTargetAtTime(0,ctx.currentTime,.02);
+  bus=ctx.createGain(); bus.connect(ctx.master);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden) return; ultima=-1e9; sincro(); if(ctx)activar()});
-$('sonido').onclick=activar;
-$('probar').onclick=async()=>{await activar();golpe('campana',ctx.currentTime+.05)};
+function buildEvents(){
+  const events=[], notes=[1,1.26,1.12,1.5,1.33,1.68];
+  for(let i=0;i<27;i++) events.push([-BALL+i*290,'carillon',notes[(i*5+(i>>2))%6]]);
+  for(let i=0;i<4;i++) events.push([-QUARTERS+i*4000,'high'],[-QUARTERS+i*4000+1200,'low']);
+  for(let i=0;i<12;i++) events.push([i*BELL_GAP,'bell']);
+  return events;
+}
+function scheduleSound(){
+  if(!ctx||ctx.state!=='running'||offset===null) return;
+  const start=firstBell(), near=now()>start-150000&&now()<start+LAST_BELL+500;
+  if(!near){if(plan&&now()<start-150000){resetBus();plan=null} return}
+  // reschedule only if the target, the setting or either clock has moved
+  const audioOffset=ctx.currentTime*1000-performance.now(), key=start+'|'+advance;
+  if(plan&&plan.key===key&&Math.abs(plan.audioOffset-audioOffset)<60&&Math.abs(plan.offset-offset)<20) return;
+  resetBus(); plan={key,audioOffset,offset}; window.scheduled=[];
+  const latency=(ctx.outputLatency||ctx.baseLatency||0)*1000;
+  for(const [delta,voice,pitch] of buildEvents()){
+    const at=(start+delta-offset+audioOffset-latency-advance)/1000;
+    if(at>ctx.currentTime+.005){strike(voice,at,pitch); scheduled.push([start+delta,voice])}
+  }
+}
+async function enableSound(){
+  try{navigator.audioSession.type='playback'}catch(e){} // iPhone: play even in silent mode
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    ctx.master=ctx.createDynamicsCompressor(); ctx.master.connect(ctx.destination); resetBus();
+  }
+  await ctx.resume(); scheduleSound();
+  try{await navigator.wakeLock.request('screen')}catch(e){} // keep the screen on
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) return; sync(true); if(ctx) enableSound()});
+$('sound').onclick=enableSound;
+$('testBell').onclick=async()=>{await enableSound();strike('bell',ctx.currentTime+.05)};
 
 // ---------- demo ----------
-function ponerDemo(m){
-  const ini=m-ULT-BOLA, fin=m+FIN+3000, r0=media-ULT-BOLA-60000;
-  if(fin>r0&&ini<media+FIN){$('edemo').textContent='Esa hora pisa las campanadas de verdad. Elige una anterior.';return}
-  demo=m; $('edemo').textContent=''; activar();
+function startDemo(time){
+  const begins=time-LAST_BELL-BALL, ends=time+END+3000, realBegins=midnight-LAST_BELL-BALL-60000;
+  if(ends>realBegins&&begins<midnight+END){demoMessage='demoClash';return}
+  demo=time; demoMessage=''; enableSound();
 }
-$('bdemo').onclick=()=>{
-  const v=$('hdemo').value; if(!v||desf===null) return;
-  const d=new Date(real()),[h,m]=v.split(':'); d.setHours(h,m,0,0);
-  if(d-ULT-BOLA<real()) d.setDate(d.getDate()+1);
-  ponerDemo(d.getTime());
+function stopDemo(message){demo=null;plan=null;demoMessage=message;if(ctx)resetBus();sync(true)}
+$('demoSchedule').onclick=()=>{
+  const value=$('demoTime').value; if(!value||offset===null) return;
+  const date=new Date(now()), [hours,minutes]=value.split(':'); date.setHours(hours,minutes,0,0);
+  if(date-LAST_BELL-BALL<now()) date.setDate(date.getDate()+1);
+  startDemo(date.getTime());
 };
-$('ya').onclick=()=>{if(desf!==null)ponerDemo(real()+BOLA+5000+(modo==='fin'?ULT:0))};
-$('cancelar').onclick=()=>{demo=null;plan=null;if(ctx)nuevoBus();sincro()};
+$('demoNow').onclick=()=>{if(offset!==null)startDemo(now()+BALL+5000+(mode==='end'?LAST_BELL:0))};
+$('demoCancel').onclick=()=>stopDemo('');
 
-// ---------- pantalla ----------
+// ---------- display ----------
 for(let i=0;i<12;i++){
-  const a=i*Math.PI/6,s=Math.sin(a),c=Math.cos(a),l=document.createElementNS('http://www.w3.org/2000/svg','path');
-  l.setAttribute('d',`M${150+s*66} ${250-c*66}L${150+s*56} ${250-c*56}`);$('marcas').append(l);
-  const u=document.createElement('i');u.textContent=i+1;$('uvas').append(u);
+  const angle=i*Math.PI/6, x=Math.sin(angle), y=Math.cos(angle), tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+  tick.setAttribute('d',`M${150+x*66} ${250-y*66}L${150+x*56} ${250-y*56}`); $('ticks').append(tick);
+  const grape=document.createElement('i'); grape.textContent=i+1; $('grapes').append(grape);
 }
-document.querySelectorAll('[name=modo]').forEach(r=>{r.checked=r.value===modo;r.onchange=()=>{modo=r.value;try{localStorage.modo=modo}catch(e){}}});
-$('ajuste').value=ajuste;
-$('ajuste').oninput=e=>{ajuste=+e.target.value;try{localStorage.ajuste=ajuste}catch(e){}};
-const p2=n=>String(n).padStart(2,'0');
-const hms=ms=>new Date(ms).toLocaleTimeString('es-ES',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
-const poner=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};
-const girar=(id,g)=>$(id).setAttribute('transform',`rotate(${g} 150 250)`);
-let hPrev='';
-function pintar(){
-  requestAnimationFrame(pintar);
-  if(desf===null) return;
-  const n=real(), t=n-T0(), falta=doce()-n;
-  if(demo!==null&&t>FIN+12000){demo=null;plan=null;$('edemo').textContent='Demo terminada. Vuelvo a la medianoche real.';sincro();return}
-  // el reloj de la torre marca las doce en la medianoche (o en la de la demo)
-  const seg=Math.floor(-falta/1000);
-  girar('ms',seg*6%360);girar('mm',seg/10%360);girar('mh',seg/120%360);
-  $('bola').setAttribute('cy',30+72*Math.max(0,Math.min(1,(t+BOLA)/(BOLA-CUARTOS))));
-  const uva=t<0?0:Math.min(12,Math.floor(t/PASO)+1), comiendo=t>=0&&t<FIN;
-  [...$('uvas').children].forEach((u,i)=>{u.className=(i<uva?'ya':'')+(comiendo&&i===uva-1?' hoy':'')});
-  let f,d='',c='',num;
-  const s=Math.max(0,Math.ceil(falta/1000)), S=Math.max(1,Math.ceil(-t/1000));
-  if(t<-60000){num=(s>=3600?p2(s/3600|0)+':':'')+p2((s/60|0)%60)+':'+p2(s%60);
-    f=demo?'Demo programada':'Para la medianoche';d=demo?`Las ${hms(demo)} hacen de medianoche.`:'Ten las doce uvas a mano y la tele sin volumen.'}
-  else if(t<-BOLA){num=''+S;f='Coge las uvas';d='Segundos hasta la primera campanada. Todavía no se come.'}
-  else if(t<-CUARTOS){num=''+S;f='Baja la bola';d='Suena el carrillón. No comas todavía.';c='no'}
-  else if(t<-5000){num=''+S;f='¡Son los cuartos! No comas';d='Cuatro toques dobles.';c='no'}
-  else if(t<0){num=''+S;f='¡Preparados!';d='La siguiente ya es la primera campanada.';c='no'}
-  else if(t<FIN){num=''+uva;f=uva===12?'¡Última uva!':'¡Uva '+uva+'!';d='Una cada tres segundos.';c='uva'}
-  else{num=demo?'Fin':'¡'+new Date(media+3600000*6).getFullYear()+'!';f=demo?'Demo superada':'¡Feliz Año Nuevo!';d=demo?'A medianoche sonará igual.':'';c='fin'}
-  poner('cuenta',num);poner('fase',f);poner('detalle',d);$('panel').className=c;
-  const suena=ctx&&ctx.state==='running';
-  poner('sonido',suena?'Sonido activado':'Activar el sonido');
-  const av=[demo?`Modo demo: las ${hms(demo)} hacen de medianoche.`:'',info.fuente?'':'Sin hora atómica: uso el reloj de tu dispositivo.'].filter(Boolean).join(' ');
-  poner('aviso',av);$('aviso').style.display=av?'block':'none';$('cancelar').hidden=!demo;
-  const z=T0(),k=z+modo;
-  if(k!==hPrev){hPrev=k;$('horario').innerHTML=[['Baja la bola',-BOLA],['Cuartos',-CUARTOS],['Primera uva',0],['Última uva',ULT]]
-    .map(([a,b])=>`<tr><td>${a}</td><td>${hms(z+b)}</td></tr>`).join('')}
+const pad=n=>String(n).padStart(2,'0');
+const clock=ms=>{const d=new Date(ms);return [d.getHours(),d.getMinutes(),d.getSeconds()].map(pad).join(':')};
+const setText=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value};
+const rotate=(id,degrees)=>$(id).setAttribute('transform',`rotate(${degrees} 150 250)`);
+let scheduleKey='';
+function render(){
+  requestAnimationFrame(render);
+  const soundOn=ctx&&ctx.state==='running';
+  setText('sound',t(soundOn?'soundOn':'soundOff'));
+  setText('demoStatus',demoMessage&&t(demoMessage));
+  setText('advanceValue',advance+' ms');
+  if(offset===null){setText('phase',t(source.failed?'noServer':'syncing'));return}
+  const time=now(), since=time-firstBell(), left=target()-time;
+  if(demo!==null&&since>END+12000){stopDemo('demoFinished');return}
+  // the tower clock strikes twelve at midnight, real or demo
+  const seconds=Math.floor(-left/1000);
+  rotate('secondHand',seconds*6%360); rotate('minuteHand',seconds/10%360); rotate('hourHand',seconds/120%360);
+  $('ball').setAttribute('cy',30+72*Math.max(0,Math.min(1,(since+BALL)/(BALL-QUARTERS))));
+  const grape=since<0?0:Math.min(12,Math.floor(since/BELL_GAP)+1), eating=since>=0&&since<END;
+  [...$('grapes').children].forEach((el,i)=>{el.className=(i<grape?'eaten':'')+(eating&&i===grape-1?' current':'')});
+  const total=Math.max(0,Math.ceil(left/1000)), toBell=String(Math.max(1,Math.ceil(-since/1000)));
+  let count=toBell, phase, detail='', style='';
+  if(since<-60000){
+    count=(total>=3600?pad(total/3600|0)+':':'')+pad((total/60|0)%60)+':'+pad(total%60);
+    phase=t(demo?'demoPending':'untilMidnight'); detail=demo?t('demoPendingHint',clock(demo)):t('untilMidnightHint');
+  }
+  else if(since<-BALL){phase=t('grab');detail=t('grabHint')}
+  else if(since<-QUARTERS){phase=t('ball');detail=t('ballHint');style='wait'}
+  else if(since<-5000){phase=t('quarters');detail=t('quartersHint');style='wait'}
+  else if(since<0){phase=t('ready');detail=t('readyHint');style='wait'}
+  else if(since<END){count=String(grape);phase=grape===12?t('lastGrape'):t('grape',grape);detail=t('grapeHint');style='eat'}
+  else{
+    count=demo?t('end'):t('year',new Date(midnight+6*3600000).getFullYear());
+    phase=t(demo?'demoDone':'happy'); detail=demo?t('demoDoneHint'):''; style='done';
+  }
+  setText('count',count); setText('phase',phase); setText('detail',detail); $('display').className=style;
+  const notice=[demo?t('demoNotice',clock(demo)):'',source.name?'':t('offlineShort')].filter(Boolean).join(' ');
+  setText('notice',notice); $('notice').style.display=notice?'block':'none'; $('demoCancel').hidden=!demo;
+  const start=firstBell(), key=start+lang;
+  if(key!==scheduleKey){
+    scheduleKey=key;
+    $('schedule').innerHTML=[['rowBall',-BALL],['rowQuarters',-QUARTERS],['rowFirst',0],['rowLast',LAST_BELL]]
+      .map(([label,delta])=>`<tr><td>${t(label)}</td><td>${clock(start+delta)}</td></tr>`).join('');
+  }
 }
-sincro();setInterval(sincro,2000);setInterval(programar,250);pintar();
+
+// ---------- settings and start ----------
+function setLanguage(value){
+  lang=value==='en'?'en':'es'; document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nLabel)));
+  $('lang').textContent=t('switchTo'); $('lang').lang=lang==='es'?'en':'es'; showSync();
+}
+$('lang').onclick=()=>{setLanguage(lang==='es'?'en':'es');save('lang',lang)};
+document.querySelectorAll('[name=mode]').forEach(el=>{el.checked=el.value===mode;el.onchange=()=>{mode=el.value;save('mode',mode)}});
+$('advance').value=advance;
+$('advance').oninput=e=>{advance=+e.target.value;save('advance',advance)};
+// on GitHub Pages, work out the repository from the page's own address
+if(location.hostname.endsWith('.github.io')){
+  const owner=location.hostname.split('.')[0], first=location.pathname.split('/')[1];
+  $('repo').href=`https://github.com/${owner}/${first&&!first.includes('.')?first:location.hostname}`;
+}
+setLanguage(load('lang','es'));
+sync();setInterval(sync,2000);setInterval(scheduleSound,250);render();
 </script></body></html>
